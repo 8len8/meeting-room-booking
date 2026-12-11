@@ -26,10 +26,7 @@ def export_schedule_to_csv(room_name, booking_date, schedule_data):
     except Exception as e:
         return False, f"❌ Ошибка при экспорте: {e}"
 
-
-
-
-        def import_rooms_from_csv(filepath):
+def import_rooms_from_csv(filepath):
     """Читает CSV с комнатами и возвращает список словарей"""
     rooms = []
     try:

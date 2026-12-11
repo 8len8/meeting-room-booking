@@ -68,7 +68,7 @@ class BookingService:
         
 
 
-            def cancel_booking(self, booking_id):
+    def cancel_booking(self, booking_id):
         """Отмена (удаление) брони по ID"""
         query = "DELETE FROM bookings WHERE id = %s;"
         if self.db.execute_query(query, (booking_id,)):

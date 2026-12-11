@@ -1,6 +1,6 @@
 from datetime import datetime
 from modules.service import BookingService
-from modules.file_manager import export_schedule_to_csv
+from modules.file_manager import export_schedule_to_csv, import_rooms_from_csv
 
 def print_header():
     print("=" * 50)
@@ -15,8 +15,9 @@ def show_menu():
     print("3. Забронировать комнату")
     print("4. Посмотреть расписание комнаты на дату")
     print("5. Экспорт расписания в CSV")
-        print("6. Изменить бронирование")
+    print("6. Изменить бронирование")
     print("7. Отменить бронирование")
+    print("8. Импорт комнат из CSV")
     print("0. Выход")
     return input("\nВыберите действие: ").strip()
 
@@ -118,15 +119,13 @@ def export_schedule_ui(service: BookingService):
     except ValueError:
         print("❌ Ошибка формата даты.")
 
-
-    def update_booking_ui(service: BookingService):
+def update_booking_ui(service: BookingService):
     print("\n--- Изменение бронирования ---")
     bookings = service.get_all_bookings()
     if not bookings:
         print("Броней нет.")
         return
     for b in bookings:
-        # b[0]=id, b[1]=room, b[2]=user, b[3]=date, b[4]=start, b[5]=end
         print(f"[{b[0]}] {b[3]} | {b[1]} | {b[4].strftime('%H:%M')}-{b[5].strftime('%H:%M')} | {b[2]}")
     
     try:
@@ -161,3 +160,23 @@ def cancel_booking_ui(service: BookingService):
         print(message)
     except ValueError:
         print("❌ Ошибка ввода ID.")
+
+def import_rooms_ui(service: BookingService):
+    print("\n--- Импорт комнат из CSV ---")
+    filepath = input("Введите путь к файлу (например, data/rooms.csv): ").strip()
+    
+    rooms_data, error = import_rooms_from_csv(filepath)
+    if error:
+        print(error)
+        return
+    
+    if not rooms_data:
+        print("Файл пуст или не содержит данных.")
+        return
+        
+    count = 0
+    for room in rooms_data:
+        if service.add_room(room['name'], room['capacity'], room['equipment']):
+            count += 1
+            
+    print(f"✅ Успешно импортировано комнат: {count} из {len(rooms_data)}")

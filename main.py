@@ -29,6 +29,8 @@ def main():
             menu_ui.update_booking_ui(service)
         elif choice == '7':
             menu_ui.cancel_booking_ui(service)
+        elif choice == '8':
+            menu_ui.import_rooms_ui(service)
         elif choice == '0':
             print("Завершение работы...")
             break
