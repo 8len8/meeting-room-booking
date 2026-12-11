@@ -1,0 +1,3 @@
+# Драйвер PostgreSQL и загрузка переменных окружения
+psycopg2-binary
+python-dotenv
