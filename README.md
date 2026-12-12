@@ -34,9 +34,7 @@
     DB_USER=postgres
     DB_PASSWORD=your_password
 6. Создайте базу данных и таблицы: В pgAdmin создайте БД meeting_rooms.Выполните скрипт schema.sql в Query Tool
-7. Запустите:
-    ```bash
-    python main.py
+7. Запустите:    python main.py
 
 ## Технологии и модули
 - Python 3.10+
