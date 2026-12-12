@@ -22,21 +22,21 @@
     python -m venv .venv
 3. Активируйте: Windows: 
     ```bash
-.venv\Scripts\activate или macOS/Linux: source .venv/bin/activate
+    .venv\Scripts\activate или macOS/Linux: source .venv/bin/activate
 4. Установите зависимости:
     ```bash
- pip install -r requirements.txt
+    pip install -r requirements.txt
 5. Настройте файл .env (скопируйте .env.example и укажите свои данные от PostgreSQL):
     ```bash
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=meeting_rooms
-DB_USER=postgres
-DB_PASSWORD=your_password
+    DB_HOST=localhost
+    DB_PORT=5432
+    DB_NAME=meeting_rooms
+    DB_USER=postgres
+    DB_PASSWORD=your_password
 6. Создайте базу данных и таблицы: В pgAdmin создайте БД meeting_rooms.Выполните скрипт schema.sql в Query Tool
 7. Запустите:
     ```bash
-python main.py
+    python main.py
 
 ## Технологии и модули
 - Python 3.10+
