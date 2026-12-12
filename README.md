@@ -18,22 +18,24 @@
    git clone https://github.com/8len8/meeting-room-booking
    cd meeting-room-booking
 2. Создайте виртуальное окружение:
-```bash
+   ```bash
     python -m venv .venv
 3. Активируйте: Windows: 
-```bash
+    ```bash
 .venv\Scripts\activate или macOS/Linux: source .venv/bin/activate
 4. Установите зависимости:
-
+    ```bash
  pip install -r requirements.txt
 5. Настройте файл .env (скопируйте .env.example и укажите свои данные от PostgreSQL):
+    ```bash
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=meeting_rooms
 DB_USER=postgres
 DB_PASSWORD=your_password
-6. Создайте базу данных и таблицы: В pgAdmin создайте БД meeting_rooms.Выполните скрипт schema.sql в Query Tool.
+6. Создайте базу данных и таблицы: В pgAdmin создайте БД meeting_rooms.Выполните скрипт schema.sql в Query Tool
 7. Запустите:
+    ```bash
 python main.py
 
 ## Технологии и модули
