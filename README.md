@@ -17,9 +17,15 @@
    ```bash
    git clone https://github.com/8len8/meeting-room-booking
    cd meeting-room-booking
-2. Создайте виртуальное окружение: python -m venv .venv
-3. Активируйте: Windows: .venv\Scripts\activate или macOS/Linux: source .venv/bin/activate
-4. Установите зависимости: pip install -r requirements.txt
+2. Создайте виртуальное окружение:
+```bash
+    python -m venv .venv
+3. Активируйте: Windows: 
+```bash
+.venv\Scripts\activate или macOS/Linux: source .venv/bin/activate
+4. Установите зависимости:
+
+ pip install -r requirements.txt
 5. Настройте файл .env (скопируйте .env.example и укажите свои данные от PostgreSQL):
 DB_HOST=localhost
 DB_PORT=5432
